@@ -1,0 +1,13 @@
+__pycache__/
+data/
+writen/
+checkpoints/
+logs/
+venv/
+old/
+diagnosh/
+new_all/
+proper/
+*.txt
+verify_*.py
+visualization.py

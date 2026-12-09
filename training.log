@@ -1,0 +1,245 @@
+2026-01-30 12:36:42.877227: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-01-30 12:36:42.915535: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-01-30 12:36:43.790416: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+/home/aryan/Desktop/better_accuracy/project/venv/lib/python3.10/site-packages/stable_baselines3/common/on_policy_algorithm.py:150: UserWarning: You are trying to run PPO on the GPU, but it is primarily intended to run on the CPU when not using a CNN policy (you are using ActorCriticPolicy which should be a MlpPolicy). See https://github.com/DLR-RM/stable-baselines3/issues/1245 for more info. You can pass `device='cpu'` or `export CUDA_VISIBLE_DEVICES=` to force using the CPU.Note: The model will train, but the GPU utilization will be poor and the training might take longer than on CPU.
+  warnings.warn(
+Removing _direction_to_quaternion helper as it is no longer used
+PPO Satellite Attitude Control Training
+Run name: ppo_satellite_20260130_123644
+Total timesteps: 100,000
+Number of environments: 4
+Learning rate: 0.0001
+Batch size: 64
+Device: cuda
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU
+Memory: 6.2 GB
+Creating training environments
+Auto-detected VecNormalize stats: checkpoints/ppo_satellite_20260125_140039_final_vecnormalize.pkl
+Creating evaluation environment
+Synced VecNormalize stats from train_env to eval_env
+Loading pre-trained model from checkpoints/ppo_satellite_20260125_140039_final.zip
+Policy network:
+ActorCriticPolicy(
+  (features_extractor): FlattenExtractor(
+    (flatten): Flatten(start_dim=1, end_dim=-1)
+  )
+  (pi_features_extractor): FlattenExtractor(
+    (flatten): Flatten(start_dim=1, end_dim=-1)
+  )
+  (vf_features_extractor): FlattenExtractor(
+    (flatten): Flatten(start_dim=1, end_dim=-1)
+  )
+  (mlp_extractor): MlpExtractor(
+    (policy_net): Sequential(
+      (0): Linear(in_features=11, out_features=256, bias=True)
+      (1): Tanh()
+      (2): Linear(in_features=256, out_features=256, bias=True)
+      (3): Tanh()
+    )
+    (value_net): Sequential(
+      (0): Linear(in_features=11, out_features=256, bias=True)
+      (1): Tanh()
+      (2): Linear(in_features=256, out_features=256, bias=True)
+      (3): Tanh()
+    )
+  )
+  (action_net): Linear(in_features=256, out_features=3, bias=True)
+  (value_net): Linear(in_features=256, out_features=1, bias=True)
+)
+Starting training
+Logging to logs/ppo_satellite_20260130_123644_1
+----------------------------------------
+| custom/                   |          |
+|    mean_angular_error_deg | 12.6     |
+| rollout/                  |          |
+|    ep_len_mean            | 320      |
+|    ep_rew_mean            | 190      |
+| time/                     |          |
+|    fps                    | 2947     |
+|    iterations             | 1        |
+|    time_elapsed           | 2        |
+|    total_timesteps        | 8192     |
+----------------------------------------
+/home/aryan/Desktop/better_accuracy/project/venv/lib/python3.10/site-packages/stable_baselines3/common/evaluation.py:70: UserWarning: Evaluation environment is not wrapped with a ``Monitor`` wrapper. This may result in reporting modified episode lengths and rewards, if other wrappers happen to modify these. Consider wrapping environment first with ``Monitor`` wrapper.
+  warnings.warn(
+Eval num_timesteps=10000, episode_reward=245.54 +/- 192.07
+Episode length: 327.70 +/- 235.01
+-----------------------------------------
+| eval/                   |             |
+|    mean_ep_length       | 328         |
+|    mean_reward          | 246         |
+| time/                   |             |
+|    total_timesteps      | 10000       |
+| train/                  |             |
+|    approx_kl            | 0.012871105 |
+|    clip_fraction        | 0.166       |
+|    clip_range           | 0.2         |
+|    entropy_loss         | -4.11       |
+|    explained_variance   | 0.984       |
+|    learning_rate        | 0.0001      |
+|    loss                 | -0.0753     |
+|    n_updates            | 2460        |
+|    policy_gradient_loss | -0.0111     |
+|    std                  | 0.958       |
+|    value_loss           | 0.00118     |
+-----------------------------------------
+New best mean reward!
+----------------------------------------
+| custom/                   |          |
+|    mean_angular_error_deg | 11       |
+| rollout/                  |          |
+|    ep_len_mean            | 360      |
+|    ep_rew_mean            | 224      |
+| time/                     |          |
+|    fps                    | 1328     |
+|    iterations             | 2        |
+|    time_elapsed           | 12       |
+|    total_timesteps        | 16384    |
+----------------------------------------
+Eval num_timesteps=20000, episode_reward=178.97 +/- 200.95
+Episode length: 235.30 +/- 242.60
+------------------------------------------
+| eval/                   |              |
+|    mean_ep_length       | 235          |
+|    mean_reward          | 179          |
+| time/                   |              |
+|    total_timesteps      | 20000        |
+| train/                  |              |
+|    approx_kl            | 0.0137373805 |
+|    clip_fraction        | 0.169        |
+|    clip_range           | 0.2          |
+|    entropy_loss         | -4.09        |
+|    explained_variance   | 0.958        |
+|    learning_rate        | 0.0001       |
+|    loss                 | -0.0573      |
+|    n_updates            | 2470         |
+|    policy_gradient_loss | -0.0106      |
+|    std                  | 0.952        |
+|    value_loss           | 0.00644      |
+------------------------------------------
+----------------------------------------
+| custom/                   |          |
+|    mean_angular_error_deg | 14.3     |
+| rollout/                  |          |
+|    ep_len_mean            | 354      |
+|    ep_rew_mean            | 211      |
+| time/                     |          |
+|    fps                    | 1169     |
+|    iterations             | 3        |
+|    time_elapsed           | 21       |
+|    total_timesteps        | 24576    |
+----------------------------------------
+Eval num_timesteps=30000, episode_reward=261.59 +/- 184.12
+Episode length: 319.65 +/- 205.37
+-----------------------------------------
+| eval/                   |             |
+|    mean_ep_length       | 320         |
+|    mean_reward          | 262         |
+| time/                   |             |
+|    total_timesteps      | 30000       |
+| train/                  |             |
+|    approx_kl            | 0.016941741 |
+|    clip_fraction        | 0.184       |
+|    clip_range           | 0.2         |
+|    entropy_loss         | -4.1        |
+|    explained_variance   | 0.978       |
+|    learning_rate        | 0.0001      |
+|    loss                 | -0.0842     |
+|    n_updates            | 2480        |
+|    policy_gradient_loss | -0.0139     |
+|    std                  | 0.957       |
+|    value_loss           | 0.00582     |
+-----------------------------------------
+New best mean reward!
+----------------------------------------
+| custom/                   |          |
+|    mean_angular_error_deg | 11.9     |
+| rollout/                  |          |
+|    ep_len_mean            | 338      |
+|    ep_rew_mean            | 202      |
+| time/                     |          |
+|    fps                    | 1078     |
+|    iterations             | 4        |
+|    time_elapsed           | 30       |
+|    total_timesteps        | 32768    |
+----------------------------------------
+Eval num_timesteps=40000, episode_reward=278.85 +/- 160.02
+Episode length: 377.25 +/- 192.42
+-----------------------------------------
+| eval/                   |             |
+|    mean_ep_length       | 377         |
+|    mean_reward          | 279         |
+| time/                   |             |
+|    total_timesteps      | 40000       |
+| train/                  |             |
+|    approx_kl            | 0.013118756 |
+|    clip_fraction        | 0.163       |
+|    clip_range           | 0.2         |
+|    entropy_loss         | -4.11       |
+|    explained_variance   | 0.943       |
+|    learning_rate        | 0.0001      |
+|    loss                 | -0.00806    |
+|    n_updates            | 2490        |
+|    policy_gradient_loss | -0.00837    |
+|    std                  | 0.958       |
+|    value_loss           | 0.0211      |
+-----------------------------------------
+New best mean reward!
+----------------------------------------
+| custom/                   |          |
+|    mean_angular_error_deg | 11.9     |
+| rollout/                  |          |
+|    ep_len_mean            | 371      |
+|    ep_rew_mean            | 226      |
+| time/                     |          |
+|    fps                    | 1023     |
+|    iterations             | 5        |
+|    time_elapsed           | 40       |
+|    total_timesteps        | 40960    |
+----------------------------------------
+-------------------------------------------
+| custom/                   |             |
+|    mean_angular_error_deg | 13.9        |
+| rollout/                  |             |
+|    ep_len_mean            | 378         |
+|    ep_rew_mean            | 234         |
+| time/                     |             |
+|    fps                    | 1078        |
+|    iterations             | 6           |
+|    time_elapsed           | 45          |
+|    total_timesteps        | 49152       |
+| train/                    |             |
+|    approx_kl              | 0.015729878 |
+|    clip_fraction          | 0.192       |
+|    clip_range             | 0.2         |
+|    entropy_loss           | -4.09       |
+|    explained_variance     | 0.963       |
+|    learning_rate          | 0.0001      |
+|    loss                   | -0.0614     |
+|    n_updates              | 2500        |
+|    policy_gradient_loss   | -0.0128     |
+|    std                    | 0.952       |
+|    value_loss             | 0.00589     |
+-------------------------------------------
+Eval num_timesteps=50000, episode_reward=134.07 +/- 161.41
+Episode length: 192.10 +/- 192.50
+-----------------------------------------
+| eval/                   |             |
+|    mean_ep_length       | 192         |
+|    mean_reward          | 134         |
+| time/                   |             |
+|    total_timesteps      | 50000       |
+| train/                  |             |
+|    approx_kl            | 0.016290782 |
+|    clip_fraction        | 0.192       |
+|    clip_range           | 0.2         |
+|    entropy_loss         | -4.09       |
+|    explained_variance   | 0.973       |
+|    learning_rate        | 0.0001      |
+|    loss                 | -0.0554     |
+|    n_updates            | 2510        |
+|    policy_gradient_loss | -0.0131     |
+|    std                  | 0.955       |
+|    value_loss           | 0.00583     |
+-----------------------------------------
